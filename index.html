@@ -4914,7 +4914,7 @@
 
         /* 珂珂版：iOS 顶部那截模糊会跟着页面底色走；原来全屏底色是黑的，所以糊出来发暗。改成白底，让它发白 */
         html:has(body.fullscreen-mode),
-        body.fullscreen-mode {
+        html body.fullscreen-mode {
             background: #fff !important;
         }
 
