@@ -4908,6 +4908,8 @@
             bottom: 0 !important;
             width: auto !important;
             height: auto !important;
+            /* iOS 顶部模糊会取贴着顶边的固定元素的底色；手机屏原来是黑底，糊出来就发暗 */
+            background-color: #fff !important;
         }
 
         /* 珂珂版：iOS 顶部那截模糊会跟着页面底色走；原来全屏底色是黑的，所以糊出来发暗。改成白底，让它发白 */
