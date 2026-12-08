@@ -4910,6 +4910,12 @@
             height: auto !important;
         }
 
+        /* 珂珂版：主屏幕全屏时，各个界面的顶栏往下挪到灵动岛下面，免得重叠、点不到返回 */
+        html.eve-ios-full #phone-screen .app-screen {
+            padding-top: max(0px, calc(env(safe-area-inset-top) - 39px)) !important;
+            box-sizing: border-box !important;
+        }
+
         /* 🔥【修复】Via浏览器全屏模式下底部输入框悬浮问题 - 保守修复 */
         @media screen and (max-width: 768px) {
             /* 只在移动端全屏模式下应用修复 */
@@ -47669,6 +47675,7 @@ const _0x1aebf1=_0x4e8c;(function(_0x551bd8,_0x435bdc){const _0xf098a4=_0x4e8c,_
             if (!el) return;
             var on = el.classList.contains('fullscreen-mode') && window.navigator.standalone === true;
             var de = document.documentElement, bd = document.body;
+            de.classList.toggle('eve-ios-full', on);
             if (!on) {
                 el.style.removeProperty('height'); el.style.removeProperty('bottom');
                 de.style.removeProperty('height'); if (bd) bd.style.removeProperty('height');
