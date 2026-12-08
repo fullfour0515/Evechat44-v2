@@ -4899,6 +4899,17 @@
             transform: none !important; /* 全屏时移除偏移 */
         }
 
+        /* 珂珂版：iOS 从主屏幕打开时 100vh 会少算状态栏那一截，底下露黑边；改成钉满整块屏幕 */
+        #phone-screen.fullscreen-mode {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            width: auto !important;
+            height: auto !important;
+        }
+
         /* 🔥【修复】Via浏览器全屏模式下底部输入框悬浮问题 - 保守修复 */
         @media screen and (max-width: 768px) {
             /* 只在移动端全屏模式下应用修复 */
