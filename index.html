@@ -6,7 +6,7 @@
     <!-- 珂珂版：iOS 真全屏（从主屏幕图标打开时生效） -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="author" content="EVE">
     <meta name="copyright" content="2025 EVE">
     <meta name="application-name" content="EVEChat">
@@ -4908,6 +4908,12 @@
             bottom: 0 !important;
             width: auto !important;
             height: auto !important;
+        }
+
+        /* 珂珂版：iOS 顶部那截模糊会跟着页面底色走；原来全屏底色是黑的，所以糊出来发暗。改成白底，让它发白 */
+        html:has(body.fullscreen-mode),
+        body.fullscreen-mode {
+            background: #fff !important;
         }
 
         /* 珂珂版：主屏幕全屏时，各个界面的顶栏往下挪到灵动岛下面，免得重叠、点不到返回 */
