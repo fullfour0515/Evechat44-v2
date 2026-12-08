@@ -6,7 +6,7 @@
     <!-- 珂珂版：iOS 真全屏（从主屏幕图标打开时生效） -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="author" content="EVE">
     <meta name="copyright" content="2025 EVE">
     <meta name="application-name" content="EVEChat">
@@ -47670,10 +47670,21 @@ const _0x1aebf1=_0x4e8c;(function(_0x551bd8,_0x435bdc){const _0xf098a4=_0x4e8c,_
     // 珂珂版：iOS 从主屏幕打开 + 全屏模式时，网页拿到的高度会少状态栏那一截，底下露黑边。
     // 这里只在“主屏幕打开 + 全屏模式”时，按 iPhone 真实屏幕高度把 #phone-screen 撑满。
     (function () {
+        // 网页是否真的铺到状态栏底下（铺到了才需要补高度、挪顶栏）
+        function topInset() {
+            var p = document.getElementById('eve-inset-probe');
+            if (!p) {
+                p = document.createElement('div');
+                p.id = 'eve-inset-probe';
+                p.style.cssText = 'position:fixed;top:0;left:0;width:0;height:0;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top);';
+                document.body.appendChild(p);
+            }
+            return parseFloat(getComputedStyle(p).paddingTop) || 0;
+        }
         function fit() {
             var el = document.getElementById('phone-screen');
             if (!el) return;
-            var on = el.classList.contains('fullscreen-mode') && window.navigator.standalone === true;
+            var on = el.classList.contains('fullscreen-mode') && window.navigator.standalone === true && topInset() > 0;
             var de = document.documentElement, bd = document.body;
             de.classList.toggle('eve-ios-full', on);
             if (!on) {
