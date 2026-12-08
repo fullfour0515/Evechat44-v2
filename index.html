@@ -47668,12 +47668,20 @@ const _0x1aebf1=_0x4e8c;(function(_0x551bd8,_0x435bdc){const _0xf098a4=_0x4e8c,_
             var el = document.getElementById('phone-screen');
             if (!el) return;
             var on = el.classList.contains('fullscreen-mode') && window.navigator.standalone === true;
-            if (!on) { el.style.removeProperty('height'); el.style.removeProperty('bottom'); return; }
+            var de = document.documentElement, bd = document.body;
+            if (!on) {
+                el.style.removeProperty('height'); el.style.removeProperty('bottom');
+                de.style.removeProperty('height'); if (bd) bd.style.removeProperty('height');
+                return;
+            }
             var portrait = window.matchMedia('(orientation: portrait)').matches;
             var h = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
             h = Math.max(h, window.innerHeight);
             el.style.setProperty('height', h + 'px', 'important');
             el.style.setProperty('bottom', 'auto', 'important');
+            // iOS 主屏幕模式下整页的可画区域也会短一截，把 html/body 一起撑到整屏高度
+            de.style.setProperty('height', h + 'px', 'important');
+            if (bd) bd.style.setProperty('height', h + 'px', 'important');
         }
         fit();
         var el = document.getElementById('phone-screen');
